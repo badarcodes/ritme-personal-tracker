@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\AnalyticsController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\DailyTaskController;
@@ -94,6 +95,10 @@ Route::middleware('ritme.auth')->group(function (): void {
     Route::delete('/journal/{journal}', [JournalController::class, 'destroy'])->name('journal.destroy');
     Route::get('/journal/{journal}/photo', [JournalController::class, 'photo'])->name('journal.photo');
 
-    // Placeholder navigation routes for upcoming RITME modules
-    Route::get('/analytics', [PlaceholderController::class, 'show'])->defaults('module', 'analytics')->name('analytics.index');
+    // Analytics & Evaluation: Dashboard, Daily Evaluation, Monthly Review & PDF Export
+    Route::get('/analytics', [AnalyticsController::class, 'index'])->name('analytics.index');
+    Route::get('/analytics/daily', [AnalyticsController::class, 'daily'])->name('analytics.daily');
+    Route::get('/analytics/monthly', [AnalyticsController::class, 'monthly'])->name('analytics.monthly');
+    Route::put('/analytics/monthly', [AnalyticsController::class, 'saveMonthly'])->name('analytics.monthly.save');
+    Route::get('/analytics/monthly/pdf', [AnalyticsController::class, 'exportMonthlyPdf'])->name('analytics.monthly.pdf');
 });

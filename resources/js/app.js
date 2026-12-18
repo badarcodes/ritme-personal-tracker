@@ -1,4 +1,5 @@
 import Alpine from 'alpinejs';
+import Chart from 'chart.js/auto';
 import Swal from 'sweetalert2';
 import {
     Activity,
@@ -23,10 +24,12 @@ import {
     Clock,
     Code2,
     Compass,
+    Download,
     Droplets,
     Dumbbell,
     Eye,
     EyeOff,
+    FileText,
     Filter,
     Flag,
     Flame,
@@ -46,6 +49,7 @@ import {
     Moon,
     Pencil,
     Plus,
+    Printer,
     Save,
     Search,
     Settings,
@@ -89,10 +93,12 @@ const ritmeIcons = {
     Clock,
     Code2,
     Compass,
+    Download,
     Droplets,
     Dumbbell,
     Eye,
     EyeOff,
+    FileText,
     Filter,
     Flag,
     Flame,
@@ -112,6 +118,7 @@ const ritmeIcons = {
     Moon,
     Pencil,
     Plus,
+    Printer,
     Save,
     Search,
     Settings,
@@ -132,6 +139,7 @@ const ritmeIcons = {
 };
 
 window.Alpine = Alpine;
+window.Chart = Chart;
 window.Swal = Swal;
 
 window.refreshLucideIcons = () => {

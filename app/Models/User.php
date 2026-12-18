@@ -80,4 +80,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(JournalEntry::class);
     }
+
+    public function monthlyReviews(): HasMany
+    {
+        return $this->hasMany(MonthlyReview::class);
+    }
 }

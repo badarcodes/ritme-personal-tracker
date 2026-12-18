@@ -391,6 +391,41 @@
         </div>
     </section>
 
+    {{-- Analytics & Life Score Overview --}}
+    <section class="mt-6 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs">
+        <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+            <div class="flex items-center gap-4">
+                <div class="flex h-16 w-16 shrink-0 flex-col items-center justify-center rounded-2xl bg-slate-900 text-white">
+                    <span class="text-xl font-bold leading-none">{{ $analyticsSummary['life_score']['score'] }}</span>
+                    <span class="mt-1 text-[9px] text-slate-400">/ 100</span>
+                </div>
+                <div>
+                    <p class="text-[11px] font-semibold tracking-wider text-blue-600 uppercase">
+                        Life Score Bulan Ini &middot; {{ $analyticsSummary['life_score']['level'] }}
+                    </p>
+                    <h3 class="mt-0.5 text-base font-bold text-slate-900">Evaluasi Perkembangan RITME</h3>
+                    <p class="mt-0.5 text-xs text-slate-500">
+                        Rata-rata progres target: <strong>{{ $analyticsSummary['avg_goal_progress'] }}%</strong> &middot;
+                        Target selesai: <strong>{{ $analyticsSummary['goals_completed'] }}</strong>.
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <a href="{{ route('analytics.daily') }}" class="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+                    Daily Evaluation
+                </a>
+                <a href="{{ route('analytics.monthly') }}" class="rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+                    Monthly Review
+                </a>
+                <a href="{{ route('analytics.index') }}" class="inline-flex items-center gap-1.5 rounded-xl bg-slate-900 px-4 py-2 text-xs font-semibold text-white hover:bg-slate-800">
+                    <span>Buka Analytics</span>
+                    <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
     {{-- Reusable Modal: RITME Pillars Overview --}}
     <x-modal name="ritme-overview" title="Pilar Produktivitas RITME" maxWidth="md">
         <div class="space-y-3 text-sm text-slate-600">

@@ -6,6 +6,7 @@ use App\Models\DailyTask;
 use App\Models\Goal;
 use App\Models\Habit;
 use App\Models\JournalEntry;
+use App\Services\AnalyticsService;
 use App\Services\HabitStatisticsService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
@@ -15,6 +16,7 @@ class DashboardController extends Controller
 {
     public function __construct(
         private readonly HabitStatisticsService $habitStatsService,
+        private readonly AnalyticsService $analyticsService,
     ) {}
 
     public function index(Request $request): View
@@ -113,6 +115,8 @@ class DashboardController extends Controller
             $cursor->addDay();
         }
 
+        $monthlyAnalytics = $this->analyticsService->buildDashboardAnalytics($user, $monthStart, $monthEnd);
+
         return view('dashboard.index', [
             'user' => $user,
             'todayTasks' => $todayTasks,
@@ -137,6 +141,11 @@ class DashboardController extends Controller
                 'latest' => $latestJournal,
                 'month_label' => $monthStart->translatedFormat('F Y'),
                 'calendar_days' => $journalCalendarDays,
+            ],
+            'analyticsSummary' => [
+                'life_score' => $monthlyAnalytics['life_score'],
+                'avg_goal_progress' => $monthlyAnalytics['metrics']['avg_goal_progress'],
+                'goals_completed' => $monthlyAnalytics['metrics']['goals_completed'],
             ],
         ]);
     }

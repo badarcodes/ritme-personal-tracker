@@ -39,8 +39,9 @@
         [
             'label' => 'Analytics',
             'route' => 'analytics.index',
+            'match' => 'analytics.',
             'icon' => 'bar-chart-3',
-            'placeholder' => true,
+            'placeholder' => false,
         ],
     ];
 @endphp
