@@ -75,4 +75,9 @@ class User extends Authenticatable
     {
         return $this->hasMany(Habit::class);
     }
+
+    public function journalEntries(): HasMany
+    {
+        return $this->hasMany(JournalEntry::class);
+    }
 }

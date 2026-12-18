@@ -32,8 +32,9 @@
         [
             'label' => 'Daily Journal',
             'route' => 'journal.index',
+            'match' => 'journal.',
             'icon' => 'book-open',
-            'placeholder' => true,
+            'placeholder' => false,
         ],
         [
             'label' => 'Analytics',

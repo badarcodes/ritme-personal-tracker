@@ -8,6 +8,7 @@ use App\Http\Controllers\GoalCategoryController;
 use App\Http\Controllers\GoalController;
 use App\Http\Controllers\GoalMilestoneController;
 use App\Http\Controllers\HabitController;
+use App\Http\Controllers\JournalController;
 use App\Http\Controllers\PlaceholderController;
 use App\Http\Controllers\SettingsController;
 use Illuminate\Support\Facades\Auth;
@@ -82,7 +83,17 @@ Route::middleware('ritme.auth')->group(function (): void {
     Route::post('/habits/{habit}/log', [HabitController::class, 'log'])->name('habits.log');
     Route::delete('/habits/{habit}', [HabitController::class, 'destroy'])->name('habits.destroy');
 
+    // Daily Journal: CRUD, Calendar & Private Photo
+    Route::get('/journal', [JournalController::class, 'index'])->name('journal.index');
+    Route::get('/journal/calendar', [JournalController::class, 'calendar'])->name('journal.calendar');
+    Route::get('/journal/create', [JournalController::class, 'create'])->name('journal.create');
+    Route::post('/journal', [JournalController::class, 'store'])->name('journal.store');
+    Route::get('/journal/{journal}', [JournalController::class, 'show'])->name('journal.show');
+    Route::get('/journal/{journal}/edit', [JournalController::class, 'edit'])->name('journal.edit');
+    Route::put('/journal/{journal}', [JournalController::class, 'update'])->name('journal.update');
+    Route::delete('/journal/{journal}', [JournalController::class, 'destroy'])->name('journal.destroy');
+    Route::get('/journal/{journal}/photo', [JournalController::class, 'photo'])->name('journal.photo');
+
     // Placeholder navigation routes for upcoming RITME modules
-    Route::get('/journal', [PlaceholderController::class, 'show'])->defaults('module', 'journal')->name('journal.index');
     Route::get('/analytics', [PlaceholderController::class, 'show'])->defaults('module', 'analytics')->name('analytics.index');
 });

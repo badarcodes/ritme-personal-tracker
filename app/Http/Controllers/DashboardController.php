@@ -5,7 +5,9 @@ namespace App\Http\Controllers;
 use App\Models\DailyTask;
 use App\Models\Goal;
 use App\Models\Habit;
+use App\Models\JournalEntry;
 use App\Services\HabitStatisticsService;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
 
@@ -70,6 +72,47 @@ class DashboardController extends Controller
             ->sortByDesc(fn (array $item) => $item['stats']['current_streak'])
             ->first();
 
+        // Daily Journal Summary
+        $monthStart = $today->copy()->startOfMonth();
+        $monthEnd = $today->copy()->endOfMonth();
+
+        $monthJournalEntries = $user->journalEntries()
+            ->whereBetween('entry_date', [$monthStart->toDateString(), $monthEnd->toDateString()])
+            ->get();
+
+        $topMoodRow = $user->journalEntries()
+            ->selectRaw('mood, COUNT(*) as total')
+            ->groupBy('mood')
+            ->orderByDesc('total')
+            ->first();
+
+        $latestJournal = $user->journalEntries()
+            ->orderByDesc('entry_date')
+            ->latest('id')
+            ->first();
+
+        // Mini Journal Writing Calendar for current month
+        $gridStart = $monthStart->copy()->startOfWeek(Carbon::MONDAY);
+        $gridEnd = $monthEnd->copy()->endOfWeek(Carbon::SUNDAY);
+
+        $journalDatesInMonth = $monthJournalEntries
+            ->map(fn (JournalEntry $e) => $e->entry_date->toDateString())
+            ->countBy();
+
+        $journalCalendarDays = [];
+        $cursor = $gridStart->copy();
+        while ($cursor->lte($gridEnd)) {
+            $dateKey = $cursor->toDateString();
+            $journalCalendarDays[] = [
+                'date' => $dateKey,
+                'day' => $cursor->day,
+                'in_month' => $cursor->month === $monthStart->month,
+                'is_today' => $cursor->isSameDay($today),
+                'count' => (int) ($journalDatesInMonth[$dateKey] ?? 0),
+            ];
+            $cursor->addDay();
+        }
+
         return view('dashboard.index', [
             'user' => $user,
             'todayTasks' => $todayTasks,
@@ -86,6 +129,14 @@ class DashboardController extends Controller
                 'scheduled_today' => $scheduledTodayHabits->count(),
                 'today_rate' => $habitTodayRate,
                 'top_streak' => $topStreakHabit,
+            ],
+            'journalStats' => [
+                'month_count' => $monthJournalEntries->count(),
+                'top_mood' => $topMoodRow?->mood,
+                'top_mood_count' => (int) ($topMoodRow?->total ?? 0),
+                'latest' => $latestJournal,
+                'month_label' => $monthStart->translatedFormat('F Y'),
+                'calendar_days' => $journalCalendarDays,
             ],
         ]);
     }

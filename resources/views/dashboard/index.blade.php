@@ -276,6 +276,121 @@
         </div>
     </section>
 
+    {{-- Daily Journal Summary Section --}}
+    <section class="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-3">
+        <div class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs lg:col-span-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+                <div>
+                    <h3 class="text-base font-bold text-slate-900">Ringkasan Daily Journal</h3>
+                    <p class="mt-0.5 text-xs text-slate-500">Rekam jejak menulis jurnal dan suasana hati Anda.</p>
+                </div>
+                <a
+                    href="{{ route('journal.index') }}"
+                    class="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:text-blue-700"
+                >
+                    <span>Buka Daily Journal</span>
+                    <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
+                </a>
+            </div>
+
+            <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div class="rounded-xl border border-slate-200/80 bg-slate-50/60 p-4">
+                    <p class="text-[11px] font-semibold tracking-wide text-slate-500 uppercase">Jurnal Bulan Ini</p>
+                    <p class="mt-2 text-2xl font-bold text-slate-900">{{ $journalStats['month_count'] }}</p>
+                    <p class="mt-1 text-xs text-slate-500">Catatan pada {{ $journalStats['month_label'] }}</p>
+                </div>
+
+                <div class="rounded-xl border border-slate-200/80 bg-slate-50/60 p-4">
+                    <p class="text-[11px] font-semibold tracking-wide text-slate-500 uppercase">Mood Paling Sering</p>
+                    @if ($journalStats['top_mood'] && isset(\App\Models\JournalEntry::MOODS[$journalStats['top_mood']]))
+                        @php
+                            $topMoodMeta = \App\Models\JournalEntry::MOODS[$journalStats['top_mood']];
+                        @endphp
+                        <p class="mt-2 flex items-center gap-2 text-xl font-bold text-slate-900">
+                            <span>{{ $topMoodMeta['emoji'] }}</span>
+                            <span>{{ $topMoodMeta['label'] }}</span>
+                        </p>
+                        <p class="mt-1 text-xs text-slate-500">Tercatat {{ $journalStats['top_mood_count'] }} kali</p>
+                    @else
+                        <p class="mt-2 text-2xl font-bold text-slate-400">—</p>
+                        <p class="mt-1 text-xs text-slate-500">Belum ada data mood</p>
+                    @endif
+                </div>
+            </div>
+
+            {{-- Latest Journal Card --}}
+            <div class="mt-4 rounded-xl border border-slate-200/80 bg-slate-50/40 p-4">
+                <p class="text-[11px] font-semibold tracking-wide text-slate-500 uppercase">Jurnal Terakhir</p>
+                @if ($journalStats['latest'])
+                    @php
+                        $latest = $journalStats['latest'];
+                    @endphp
+                    <div class="mt-2 flex flex-wrap items-center justify-between gap-2">
+                        <a href="{{ route('journal.show', $latest) }}" class="text-sm font-bold text-slate-900 hover:text-blue-600">
+                            {{ $latest->title }}
+                        </a>
+                        <span class="inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold ring-1 {{ $latest->moodBadgeClasses() }}">
+                            <span>{{ $latest->moodEmoji() }}</span>
+                            <span>{{ $latest->moodLabel() }}</span>
+                        </span>
+                    </div>
+                    <p class="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600">
+                        {{ $latest->content }}
+                    </p>
+                    <p class="mt-2 text-[11px] text-slate-400">
+                        {{ $latest->entry_date->translatedFormat('l, d F Y') }}
+                    </p>
+                @else
+                    <p class="mt-2 text-xs text-slate-500">Anda belum menulis catatan jurnal. Mulai tulis refleksi pertama Anda hari ini.</p>
+                    <a
+                        href="{{ route('journal.create') }}"
+                        class="mt-3 inline-flex items-center gap-1.5 rounded-xl bg-blue-600 px-3.5 py-2 text-xs font-semibold text-white hover:bg-blue-700"
+                    >
+                        <i data-lucide="plus" class="h-3.5 w-3.5"></i>
+                        <span>Tulis Jurnal</span>
+                    </a>
+                @endif
+            </div>
+        </div>
+
+        {{-- Kalender Aktivitas Menulis Jurnal --}}
+        <div class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs">
+            <div class="mb-4 flex items-center justify-between">
+                <div>
+                    <h3 class="text-base font-bold text-slate-900">Kalender Menulis</h3>
+                    <p class="text-xs text-slate-500">{{ $journalStats['month_label'] }}</p>
+                </div>
+                <a href="{{ route('journal.calendar') }}" class="text-xs font-semibold text-blue-600 hover:text-blue-700">
+                    Detail
+                </a>
+            </div>
+
+            <div class="mb-1.5 grid grid-cols-7 gap-1 text-center text-[10px] font-semibold text-slate-400 uppercase">
+                <div>Sn</div><div>Sl</div><div>Rb</div><div>Km</div><div>Jm</div><div>Sb</div><div>Mg</div>
+            </div>
+
+            <div class="grid grid-cols-7 gap-1">
+                @foreach ($journalStats['calendar_days'] as $cell)
+                    <a
+                        href="{{ route('journal.calendar', ['selected' => $cell['date']]) }}"
+                        title="{{ $cell['date'] }}: {{ $cell['count'] }} jurnal"
+                        class="flex aspect-square items-center justify-center rounded-lg text-xs transition-colors {{ ! $cell['in_month'] ? 'bg-slate-50 text-slate-300' : ($cell['count'] > 0 ? 'bg-blue-600 text-white font-semibold' : 'bg-slate-100/80 text-slate-600 hover:bg-slate-200/70') }} {{ $cell['is_today'] ? 'ring-2 ring-slate-900 ring-offset-1' : '' }}"
+                    >
+                        {{ $cell['day'] }}
+                    </a>
+                @endforeach
+            </div>
+
+            <div class="mt-4 flex items-center justify-between border-t border-slate-100 pt-3 text-[11px] text-slate-500">
+                <span class="inline-flex items-center gap-1.5">
+                    <span class="h-2.5 w-2.5 rounded bg-blue-600"></span>
+                    <span>Ada catatan jurnal</span>
+                </span>
+                <span class="font-semibold text-slate-700">{{ $journalStats['month_count'] }} entri</span>
+            </div>
+        </div>
+    </section>
+
     {{-- Reusable Modal: RITME Pillars Overview --}}
     <x-modal name="ritme-overview" title="Pilar Produktivitas RITME" maxWidth="md">
         <div class="space-y-3 text-sm text-slate-600">
