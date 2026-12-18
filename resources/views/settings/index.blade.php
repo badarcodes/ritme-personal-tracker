@@ -190,7 +190,10 @@
 
         {{-- Right Column: Security / Change Password --}}
         <div class="space-y-6">
-            <section class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs">
+            <section
+                x-data="{ showPasswordForm: {{ $errors->hasAny(['current_password', 'password']) ? 'true' : 'false' }} }"
+                class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs"
+            >
                 <div class="border-b border-slate-100 pb-4">
                     <h2 class="text-base font-semibold text-slate-900">Keamanan Kata Sandi</h2>
                     <p class="mt-0.5 text-xs text-slate-500">
@@ -198,7 +201,33 @@
                     </p>
                 </div>
 
-                <form method="POST" action="{{ route('settings.password.update') }}" class="mt-5 space-y-4">
+                {{-- Toggle Trigger (Shown by Default) --}}
+                <div x-show="!showPasswordForm" class="mt-5 space-y-4">
+                    <p class="text-xs leading-relaxed text-slate-500">
+                        Untuk menjaga keamanan akun, Anda dapat mengganti kata sandi secara berkala. Klik tombol di bawah ini untuk membuka formulir ganti kata sandi.
+                    </p>
+
+                    <button
+                        type="button"
+                        @click="showPasswordForm = true"
+                        class="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-100"
+                    >
+                        <i data-lucide="key-round" class="h-4 w-4 text-blue-600"></i>
+                        <span>Ubah Kata Sandi</span>
+                    </button>
+                </div>
+
+                {{-- Change Password Form (Shown on Demand) --}}
+                <form
+                    x-show="showPasswordForm"
+                    x-cloak
+                    x-transition:enter="transition ease-out duration-150"
+                    x-transition:enter-start="opacity-0 -translate-y-1"
+                    x-transition:enter-end="opacity-100 translate-y-0"
+                    method="POST"
+                    action="{{ route('settings.password.update') }}"
+                    class="mt-5 space-y-4"
+                >
                     @csrf
                     @method('PUT')
 
@@ -245,13 +274,22 @@
                         >
                     </div>
 
-                    <button
-                        type="submit"
-                        class="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-800"
-                    >
-                        <i data-lucide="key-round" class="h-4 w-4"></i>
-                        <span>Perbarui Kata Sandi</span>
-                    </button>
+                    <div class="flex items-center gap-2 pt-1">
+                        <button
+                            type="button"
+                            @click="showPasswordForm = false"
+                            class="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50"
+                        >
+                            Batal
+                        </button>
+                        <button
+                            type="submit"
+                            class="inline-flex flex-1 items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-slate-800"
+                        >
+                            <i data-lucide="key-round" class="h-4 w-4"></i>
+                            <span>Perbarui Kata Sandi</span>
+                        </button>
+                    </div>
                 </form>
             </section>
         </div>

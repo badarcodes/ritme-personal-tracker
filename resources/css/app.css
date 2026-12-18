@@ -22,4 +22,41 @@
     body {
         @apply bg-slate-50 text-slate-800 antialiased selection:bg-blue-100 selection:text-blue-900;
     }
+
+    button:not(:disabled),
+    [role="button"]:not([aria-disabled="true"]),
+    input[type="submit"]:not(:disabled),
+    input[type="button"]:not(:disabled),
+    select:not(:disabled),
+    a[href] {
+        cursor: pointer;
+    }
+
+    button:disabled {
+        cursor: not-allowed;
+    }
+
+    button:not(:disabled),
+    input[type="submit"]:not(:disabled),
+    input[type="button"]:not(:disabled) {
+        transition:
+            background-color 150ms ease,
+            border-color 150ms ease,
+            color 150ms ease,
+            box-shadow 150ms ease,
+            transform 150ms ease,
+            opacity 150ms ease;
+    }
+
+    button:not(:disabled):hover,
+    input[type="submit"]:not(:disabled):hover,
+    input[type="button"]:not(:disabled):hover {
+        filter: brightness(0.96);
+    }
+
+    button:not(:disabled):active,
+    input[type="submit"]:not(:disabled):active,
+    input[type="button"]:not(:disabled):active {
+        transform: scale(0.985);
+    }
 }

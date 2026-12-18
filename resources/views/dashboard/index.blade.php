@@ -426,19 +426,209 @@
         </div>
     </section>
 
-    {{-- Reusable Modal: RITME Pillars Overview --}}
-    <x-modal name="ritme-overview" title="Pilar Produktivitas RITME" maxWidth="md">
-        <div class="space-y-3 text-sm text-slate-600">
-            <p class="leading-relaxed">
-                <strong class="font-semibold text-slate-900">RITME</strong> dibangun sebagai sistem pelacakan produktivitas pribadi berbasis lima pilar utama:
-            </p>
-            <ul class="space-y-2 text-xs leading-relaxed">
-                <li class="flex items-start gap-2.5"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-blue-600"></span><span><strong class="text-slate-800">Rencana:</strong> Menata prioritas harian agar terarah.</span></li>
-                <li class="flex items-start gap-2.5"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-blue-600"></span><span><strong class="text-slate-800">Impian:</strong> Merumuskan visi jangka panjang yang bermakna.</span></li>
-                <li class="flex items-start gap-2.5"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-blue-600"></span><span><strong class="text-slate-800">Target:</strong> Memecah impian menjadi sasaran yang terukur.</span></li>
-                <li class="flex items-start gap-2.5"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-blue-600"></span><span><strong class="text-slate-800">Monitoring:</strong> Menjaga konsistensi kebiasaan dan eksekusi.</span></li>
-                <li class="flex items-start gap-2.5"><span class="mt-1 h-1.5 w-1.5 rounded-full bg-blue-600"></span><span><strong class="text-slate-800">Evaluasi:</strong> Merefleksikan progres secara berkala.</span></li>
-            </ul>
+    {{-- Reusable Modal: Panduan Penggunaan Aplikasi RITME --}}
+    <x-modal name="ritme-overview" title="Panduan Penggunaan Aplikasi RITME" maxWidth="3xl">
+        <div x-data="{ guideTab: 'alur' }" class="max-h-[70vh] overflow-y-auto pr-1 text-sm text-slate-600">
+            {{-- Intro Banner --}}
+            <div class="rounded-xl border border-blue-100 bg-blue-50/60 p-4">
+                <p class="text-xs leading-relaxed text-slate-700">
+                    <strong class="font-bold text-slate-900">RITME (Rencana, Impian, Target, Monitoring, dan Evaluasi)</strong> adalah aplikasi produktivitas pribadi yang dirancang untuk membantu Anda menyusun tujuan hidup, mengeksekusi aktivitas harian, menjaga kebiasaan baik, mencatat refleksi, dan mengevaluasi perkembangan diri secara terukur.
+                </p>
+            </div>
+
+            {{-- Tab Switcher --}}
+            <div class="mt-4 flex flex-wrap gap-2 border-b border-slate-100 pb-3">
+                <button
+                    type="button"
+                    @click="guideTab = 'alur'"
+                    :class="guideTab === 'alur' ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200/70'"
+                    class="rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-colors"
+                >
+                    Alur Penggunaan Cepat
+                </button>
+                <button
+                    type="button"
+                    @click="guideTab = 'menu'"
+                    :class="guideTab === 'menu' ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200/70'"
+                    class="rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-colors"
+                >
+                    Fungsi & Langkah Setiap Menu
+                </button>
+                <button
+                    type="button"
+                    @click="guideTab = 'tips'"
+                    :class="guideTab === 'tips' ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-600 hover:bg-slate-200/70'"
+                    class="rounded-xl px-3.5 py-1.5 text-xs font-semibold transition-colors"
+                >
+                    Poin, Pengingat & Tips
+                </button>
+            </div>
+
+            {{-- Tab 1: Alur Penggunaan Cepat --}}
+            <div x-show="guideTab === 'alur'" class="mt-4 space-y-4">
+                <p class="text-xs leading-relaxed text-slate-600">
+                    Jika Anda baru mulai menggunakan RITME, ikuti 5 langkah sederhana berikut agar seluruh fitur saling terhubung secara otomatis:
+                </p>
+
+                <ol class="space-y-3">
+                    <li class="flex items-start gap-3 rounded-xl border border-slate-200/80 bg-white p-3.5">
+                        <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-blue-600 text-xs font-bold text-white">1</span>
+                        <div>
+                            <p class="text-xs font-bold text-slate-900">Tetapkan Target Utama di My Goals</p>
+                            <p class="mt-0.5 text-xs leading-relaxed text-slate-500">
+                                Buat target jangka menengah atau panjang, pilih kategori, lalu pecah menjadi tahapan kecil (<em>Milestones</em>) atau tentukan angka target (<em>Numeric</em>).
+                            </p>
+                        </div>
+                    </li>
+
+                    <li class="flex items-start gap-3 rounded-xl border border-slate-200/80 bg-white p-3.5">
+                        <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-blue-600 text-xs font-bold text-white">2</span>
+                        <div>
+                            <p class="text-xs font-bold text-slate-900">Rencanakan Eksekusi Harian di Daily Tasks</p>
+                            <p class="mt-0.5 text-xs leading-relaxed text-slate-500">
+                                Buat daftar aktivitas harian dan hubungkan dengan Target atau Milestone terkait. Saat aktivitas dicentang selesai, progres target akan ikut meningkat secara otomatis.
+                            </p>
+                        </div>
+                    </li>
+
+                    <li class="flex items-start gap-3 rounded-xl border border-slate-200/80 bg-white p-3.5">
+                        <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-blue-600 text-xs font-bold text-white">3</span>
+                        <div>
+                            <p class="text-xs font-bold text-slate-900">Jaga Konsistensi di Habit Tracker</p>
+                            <p class="mt-0.5 text-xs leading-relaxed text-slate-500">
+                                Tambahkan kebiasaan positif sesuai jadwal (setiap hari, hari tertentu, mingguan, atau bulanan), lalu centang pada <em>Checklist Hari Ini</em> untuk membangun <em>streak</em>.
+                            </p>
+                        </div>
+                    </li>
+
+                    <li class="flex items-start gap-3 rounded-xl border border-slate-200/80 bg-white p-3.5">
+                        <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-blue-600 text-xs font-bold text-white">4</span>
+                        <div>
+                            <p class="text-xs font-bold text-slate-900">Tulis Refleksi di Daily Journal</p>
+                            <p class="mt-0.5 text-xs leading-relaxed text-slate-500">
+                                Di akhir hari, catat cerita singkat, pilih suasana hati (<em>mood</em>), dan isi pertanyaan refleksi panduan agar pembelajaran hari ini tidak terlupakan.
+                            </p>
+                        </div>
+                    </li>
+
+                    <li class="flex items-start gap-3 rounded-xl border border-slate-200/80 bg-white p-3.5">
+                        <span class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg bg-blue-600 text-xs font-bold text-white">5</span>
+                        <div>
+                            <p class="text-xs font-bold text-slate-900">Pantau Progres & Evaluasi di Analytics</p>
+                            <p class="mt-0.5 text-xs leading-relaxed text-slate-500">
+                                Lihat grafik perkembangan, pantau <em>Life Score</em>, lakukan <em>Daily Evaluation</em>, dan buat laporan <em>Monthly Review</em> yang bisa dicetak atau diekspor ke PDF.
+                            </p>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+
+            {{-- Tab 2: Fungsi & Langkah Setiap Menu --}}
+            <div x-show="guideTab === 'menu'" x-cloak class="mt-4 space-y-3">
+                @php
+                    $menuGuides = [
+                        [
+                            'icon' => 'layout-dashboard',
+                            'name' => 'Dashboard',
+                            'summary' => 'Pusat ringkasan harian untuk memantau seluruh aktivitas Anda dalam satu layar.',
+                            'steps' => 'Lihat jumlah aktivitas hari ini, centang tugas langsung dari daftar, cek deadline terdekat, pantau ringkasan habit, jurnal terakhir, serta Life Score bulan berjalan.',
+                        ],
+                        [
+                            'icon' => 'target',
+                            'name' => 'My Goals',
+                            'summary' => 'Mengelola tujuan hidup, kategori target, tahapan milestone, dan pelacakan progres.',
+                            'steps' => 'Klik "Tambah Target", pilih jenis Checklist (berbasis milestone) atau Numeric (berbasis angka target). Buka halaman Detail untuk menambah milestone atau memperbarui nilai progres. Saat mencapai 100%, status otomatis berubah menjadi Completed.',
+                        ],
+                        [
+                            'icon' => 'check-square',
+                            'name' => 'Daily Tasks',
+                            'summary' => 'Mengatur daftar aktivitas harian dan menghubungkannya dengan target pribadi.',
+                            'steps' => 'Gunakan tab Today, Upcoming, Completed, dan All untuk memilah tugas. Klik "Tambah Aktivitas", tentukan tanggal, deadline, prioritas, serta target/milestone terkait. Gunakan tombol Kalender Bulanan untuk melihat jadwal per tanggal.',
+                        ],
+                        [
+                            'icon' => 'flame',
+                            'name' => 'Habit Tracker',
+                            'summary' => 'Membangun dan memantau konsistensi kebiasaan positif sesuai jadwal pribadi.',
+                            'steps' => 'Klik "Tambah Habit" dan pilih frekuensi (setiap hari, hari tertentu, beberapa kali/minggu, atau per bulan). Tandai selesai di Checklist Hari Ini, lalu buka "Detail & Statistik" untuk melihat streak, kalender konsistensi, dan grafik perkembangan.',
+                        ],
+                        [
+                            'icon' => 'book-open',
+                            'name' => 'Daily Journal',
+                            'summary' => 'Catatan harian pribadi yang dilengkapi mood tracker, foto dokumentasi, dan refleksi.',
+                            'steps' => 'Klik "Tulis Jurnal", pilih emoji mood, tulis isi catatan, unggah foto opsional, dan isi sebagian atau seluruh 5 pertanyaan refleksi. Gunakan pencarian, filter mood/tanggal, atau Kalender Jurnal untuk membaca ulang catatan lama.',
+                        ],
+                        [
+                            'icon' => 'bar-chart-3',
+                            'name' => 'Analytics',
+                            'summary' => 'Monitoring perkembangan berbasis data aktual, Life Score, evaluasi harian, dan laporan bulanan.',
+                            'steps' => 'Pilih filter Mingguan, Bulanan, Tahunan, atau Rentang Tanggal Khusus untuk melihat 5 grafik perkembangan dan Life Score. Buka tab Daily Evaluation untuk evaluasi harian, atau Monthly Review untuk mencatat evaluasi bulanan serta Export PDF.',
+                        ],
+                        [
+                            'icon' => 'settings',
+                            'name' => 'Settings',
+                            'summary' => 'Mengatur profil akun, foto profil, preferensi tema, zona waktu, notifikasi, dan kata sandi.',
+                            'steps' => 'Perbarui nama, bio, unggah foto profil, pilih tema tampilan (Putih Bersih, Soft Slate, atau Navy), atur preferensi pengingat, serta ganti kata sandi secara berkala untuk menjaga keamanan akun.',
+                        ],
+                    ];
+                @endphp
+
+                @foreach ($menuGuides as $guide)
+                    <div class="rounded-xl border border-slate-200/80 bg-white p-4">
+                        <div class="flex items-start gap-3">
+                            <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600 ring-1 ring-blue-100">
+                                <i data-lucide="{{ $guide['icon'] }}" class="h-4 w-4"></i>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <h4 class="text-sm font-bold text-slate-900">{{ $guide['name'] }}</h4>
+                                <p class="mt-0.5 text-xs font-medium text-slate-600">{{ $guide['summary'] }}</p>
+                                <p class="mt-1.5 text-xs leading-relaxed text-slate-500">
+                                    <strong class="text-slate-700">Cara menggunakan:</strong> {{ $guide['steps'] }}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                @endforeach
+            </div>
+
+            {{-- Tab 3: Poin, Pengingat & Tips --}}
+            <div x-show="guideTab === 'tips'" x-cloak class="mt-4 space-y-3">
+                <div class="rounded-xl border border-slate-200/80 bg-white p-4">
+                    <div class="flex items-start gap-3">
+                        <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-amber-50 text-amber-600 ring-1 ring-amber-100">
+                            <i data-lucide="gift" class="h-4 w-4"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-slate-900">Rewards & Sistem Poin Pribadi</h4>
+                            <p class="mt-1 text-xs leading-relaxed text-slate-500">
+                                Setiap kali Anda menyelesaikan Daily Task (+10 poin), Habit harian (+15 poin), atau Goal (+50 poin), saldo poin Anda bertambah otomatis. Buka menu <strong>Rewards</strong> untuk membuat daftar hadiah pribadi dan menukarkan poin sebagai bentuk apresiasi diri.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rounded-xl border border-slate-200/80 bg-white p-4">
+                    <div class="flex items-start gap-3">
+                        <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600 ring-1 ring-blue-100">
+                            <i data-lucide="bell" class="h-4 w-4"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-sm font-bold text-slate-900">Notifikasi & Pengingat Otomatis</h4>
+                            <p class="mt-1 text-xs leading-relaxed text-slate-500">
+                                Ikon lonceng di bagian atas dan menu <strong>Notifications</strong> akan mengingatkan Anda tentang deadline target yang mendekat, aktivitas yang belum selesai, jadwal habit hari ini, serta waktu evaluasi bulanan.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rounded-xl border border-slate-200/80 bg-slate-50/70 p-4">
+                    <h4 class="text-xs font-bold tracking-wide text-slate-800 uppercase">Tips Agar Konsisten Menggunakan RITME</h4>
+                    <ul class="mt-2 space-y-1.5 text-xs leading-relaxed text-slate-600">
+                        <li>&bull; Mulai dari 1–3 target utama dan 2–3 kebiasaan ringan agar tidak terasa membebani.</li>
+                        <li>&bull; Luangkan 5 menit di pagi hari untuk memeriksa <strong>Daily Tasks</strong> dan 5 menit di malam hari untuk mengisi <strong>Habit Tracker</strong> &amp; <strong>Daily Journal</strong>.</li>
+                        <li>&bull; Jadikan <strong>Life Score</strong> sebagai pengingat motivasi, bukan tekanan — fokus pada konsistensi kecil setiap hari.</li>
+                    </ul>
+                </div>
+            </div>
         </div>
 
         <x-slot:footer>
@@ -447,7 +637,7 @@
                 @click="$dispatch('close-modal', 'ritme-overview')"
                 class="rounded-xl bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-slate-800"
             >
-                Mengerti
+                Mengerti, Mulai Gunakan RITME
             </button>
         </x-slot:footer>
     </x-modal>

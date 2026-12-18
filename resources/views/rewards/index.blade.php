@@ -235,7 +235,7 @@
                         <span>Hadiah aktif</span>
                     </label>
                     <div class="flex justify-end gap-2 border-t border-slate-100 pt-4">
-                        <button type="button" @click="$dispatch('close-modal', 'edit-reward-modal')" class="rounded-xl border border-slate-200 px-4 py-2 text-sm font-medium text-slate-700">Batal</button>
+                        <button type="button" @click="$dispatch('close-modal', 'edit-reward-modal')" class="rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">Batal</button>
                         <button type="submit" class="rounded-xl bg-blue-600 px-4 py-2 text-sm font-semibold text-white hover:bg-blue-700">Simpan</button>
                     </div>
                 </form>
