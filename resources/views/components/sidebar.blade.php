@@ -18,8 +18,9 @@
         [
             'label' => 'Daily Tasks',
             'route' => 'tasks.index',
+            'match' => 'tasks.',
             'icon' => 'check-square',
-            'placeholder' => true,
+            'placeholder' => false,
         ],
         [
             'label' => 'Habit Tracker',

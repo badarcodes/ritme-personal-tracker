@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
+use App\Http\Controllers\DailyTaskController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\GoalCategoryController;
 use App\Http\Controllers\GoalController;
@@ -58,8 +59,18 @@ Route::middleware('ritme.auth')->group(function (): void {
     Route::patch('/goals/{goal}/milestones/{milestone}/toggle', [GoalMilestoneController::class, 'toggle'])->name('goals.milestones.toggle');
     Route::delete('/goals/{goal}/milestones/{milestone}', [GoalMilestoneController::class, 'destroy'])->name('goals.milestones.destroy');
 
+    // Daily Tasks: CRUD, Checklist, Status, and Monthly Calendar
+    Route::get('/tasks', [DailyTaskController::class, 'index'])->name('tasks.index');
+    Route::get('/tasks/calendar', [DailyTaskController::class, 'calendar'])->name('tasks.calendar');
+    Route::get('/tasks/create', [DailyTaskController::class, 'create'])->name('tasks.create');
+    Route::post('/tasks', [DailyTaskController::class, 'store'])->name('tasks.store');
+    Route::get('/tasks/{task}/edit', [DailyTaskController::class, 'edit'])->name('tasks.edit');
+    Route::put('/tasks/{task}', [DailyTaskController::class, 'update'])->name('tasks.update');
+    Route::patch('/tasks/{task}/toggle', [DailyTaskController::class, 'toggle'])->name('tasks.toggle');
+    Route::patch('/tasks/{task}/status', [DailyTaskController::class, 'updateStatus'])->name('tasks.status.update');
+    Route::delete('/tasks/{task}', [DailyTaskController::class, 'destroy'])->name('tasks.destroy');
+
     // Placeholder navigation routes for upcoming RITME modules
-    Route::get('/tasks', [PlaceholderController::class, 'show'])->defaults('module', 'tasks')->name('tasks.index');
     Route::get('/habits', [PlaceholderController::class, 'show'])->defaults('module', 'habits')->name('habits.index');
     Route::get('/journal', [PlaceholderController::class, 'show'])->defaults('module', 'journal')->name('journal.index');
     Route::get('/analytics', [PlaceholderController::class, 'show'])->defaults('module', 'analytics')->name('analytics.index');

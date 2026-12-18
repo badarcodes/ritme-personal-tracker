@@ -96,8 +96,17 @@ class Goal extends Model
             ->orderBy('id');
     }
 
+    public function tasks(): HasMany
+    {
+        return $this->hasMany(DailyTask::class);
+    }
+
     /**
      * Recalculate progress percentage (clamped 0..100) and auto-sync Completed status.
+     *
+     * Anti double-counting:
+     * - Checklist goals count milestones + standalone tasks (tasks with goal_milestone_id IS NULL).
+     *   Tasks linked to a milestone contribute through that milestone, never twice.
      */
     public function recalculateProgress(bool $syncStatus = true): self
     {
@@ -116,9 +125,21 @@ class Goal extends Model
             $totalMilestones = $this->milestones()->count();
             $completedMilestones = $this->milestones()->where('is_completed', true)->count();
 
-            if ($totalMilestones > 0) {
-                $percentage = (int) min(100, max(0, round(($completedMilestones / $totalMilestones) * 100)));
-                $criteriaMet = $completedMilestones === $totalMilestones;
+            $standaloneTasksQuery = $this->tasks()
+                ->whereNull('goal_milestone_id')
+                ->where('status', '!=', DailyTask::STATUS_CANCELLED);
+
+            $totalStandaloneTasks = $standaloneTasksQuery->count();
+            $completedStandaloneTasks = (clone $standaloneTasksQuery)
+                ->where('status', DailyTask::STATUS_COMPLETED)
+                ->count();
+
+            $totalUnits = $totalMilestones + $totalStandaloneTasks;
+            $completedUnits = $completedMilestones + $completedStandaloneTasks;
+
+            if ($totalUnits > 0) {
+                $percentage = (int) min(100, max(0, round(($completedUnits / $totalUnits) * 100)));
+                $criteriaMet = $completedUnits === $totalUnits;
             }
         }
 
