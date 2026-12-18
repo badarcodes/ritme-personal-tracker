@@ -157,6 +157,10 @@ class Goal extends Model
 
         $this->save();
 
+        if ($this->status === self::STATUS_COMPLETED) {
+            app(\App\Services\RewardPointService::class)->awardForGoal($this);
+        }
+
         return $this;
     }
 

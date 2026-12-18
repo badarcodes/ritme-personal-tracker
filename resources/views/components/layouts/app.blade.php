@@ -13,7 +13,15 @@
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="min-h-screen bg-slate-50 font-sans text-slate-800">
+@php
+    $theme = auth()->user()?->theme_preference ?? 'light';
+    $bodyBg = match ($theme) {
+        'slate' => 'bg-slate-100 text-slate-800',
+        'navy' => 'bg-slate-200/70 text-slate-900',
+        default => 'bg-slate-50 text-slate-800',
+    };
+@endphp
+<body class="min-h-screen font-sans {{ $bodyBg }}">
     <div x-data="{ sidebarOpen: false }" class="flex min-h-screen">
         {{-- Reusable Sidebar --}}
         <x-sidebar />

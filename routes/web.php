@@ -10,7 +10,8 @@ use App\Http\Controllers\GoalController;
 use App\Http\Controllers\GoalMilestoneController;
 use App\Http\Controllers\HabitController;
 use App\Http\Controllers\JournalController;
-use App\Http\Controllers\PlaceholderController;
+use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\RewardController;
 use App\Http\Controllers\SettingsController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
@@ -37,6 +38,21 @@ Route::middleware('ritme.auth')->group(function (): void {
     Route::get('/settings', [SettingsController::class, 'index'])->name('settings.index');
     Route::put('/settings/profile', [SettingsController::class, 'updateProfile'])->name('settings.profile.update');
     Route::put('/settings/password', [SettingsController::class, 'updatePassword'])->name('settings.password.update');
+    Route::get('/settings/avatar', [SettingsController::class, 'avatar'])->name('settings.avatar');
+
+    // Notifications & Reminders
+    Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
+    Route::post('/notifications/refresh', [NotificationController::class, 'refresh'])->name('notifications.refresh');
+    Route::patch('/notifications/read-all', [NotificationController::class, 'markAllRead'])->name('notifications.read-all');
+    Route::patch('/notifications/{notification}/read', [NotificationController::class, 'markRead'])->name('notifications.read');
+    Route::delete('/notifications/{notification}', [NotificationController::class, 'destroy'])->name('notifications.destroy');
+
+    // Reward System
+    Route::get('/rewards', [RewardController::class, 'index'])->name('rewards.index');
+    Route::post('/rewards', [RewardController::class, 'store'])->name('rewards.store');
+    Route::put('/rewards/{reward}', [RewardController::class, 'update'])->name('rewards.update');
+    Route::post('/rewards/{reward}/redeem', [RewardController::class, 'redeem'])->name('rewards.redeem');
+    Route::delete('/rewards/{reward}', [RewardController::class, 'destroy'])->name('rewards.destroy');
 
     // My Goals: Categories CRUD
     Route::prefix('goals/categories')->name('goals.categories.')->group(function (): void {

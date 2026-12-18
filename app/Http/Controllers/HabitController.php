@@ -8,6 +8,7 @@ use App\Http\Requests\Habits\UpdateHabitRequest;
 use App\Models\Habit;
 use App\Models\HabitLog;
 use App\Services\HabitStatisticsService;
+use App\Services\RewardPointService;
 use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -17,6 +18,7 @@ class HabitController extends Controller
 {
     public function __construct(
         private readonly HabitStatisticsService $statsService,
+        private readonly RewardPointService $rewardPointService,
     ) {}
 
     public function index(Request $request): View
@@ -251,6 +253,10 @@ class HabitController extends Controller
             ]);
         }
 
+        if ($nextCompleted) {
+            $this->rewardPointService->awardForHabit($habit, $todayKey);
+        }
+
         return back()->with(
             'success',
             $nextCompleted
@@ -275,6 +281,10 @@ class HabitController extends Controller
                 'is_completed' => $request->boolean('is_completed'),
                 'notes' => $request->input('notes') ?: null,
             ]);
+        }
+
+        if ($request->boolean('is_completed')) {
+            $this->rewardPointService->awardForHabit($habit, $logDate);
         }
 
         return redirect()

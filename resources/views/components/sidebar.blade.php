@@ -43,6 +43,13 @@
             'icon' => 'bar-chart-3',
             'placeholder' => false,
         ],
+        [
+            'label' => 'Rewards',
+            'route' => 'rewards.index',
+            'match' => 'rewards.',
+            'icon' => 'gift',
+            'placeholder' => false,
+        ],
     ];
 @endphp
 
@@ -64,7 +71,7 @@
 {{-- Sidebar Panel --}}
 <aside
     :class="sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'"
-    class="fixed inset-y-0 left-0 z-50 flex w-64 flex-col bg-slate-900 text-slate-200 transition-transform duration-200 ease-out lg:static lg:z-auto"
+    class="fixed inset-y-0 left-0 z-50 flex w-64 flex-col bg-slate-900 text-slate-200 transition-transform duration-200 ease-out lg:static lg:z-auto print:hidden"
 >
     {{-- Brand Header --}}
     <div class="flex h-16 items-center justify-between border-b border-slate-800/80 px-5">
@@ -127,8 +134,21 @@
             </p>
 
             @php
+                $isNotifActive = str_starts_with((string) $currentRoute, 'notifications.');
                 $isSettingsActive = str_starts_with((string) $currentRoute, 'settings.');
             @endphp
+            <a
+                href="{{ route('notifications.index') }}"
+                @click="sidebarOpen = false"
+                class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors {{ $isNotifActive ? 'bg-blue-600 text-white shadow-sm shadow-blue-950/30' : 'text-slate-300 hover:bg-slate-800/80 hover:text-white' }}"
+            >
+                <i
+                    data-lucide="bell"
+                    class="h-[18px] w-[18px] {{ $isNotifActive ? 'text-white' : 'text-slate-400 group-hover:text-slate-200' }}"
+                ></i>
+                <span>Notifications</span>
+            </a>
+
             <a
                 href="{{ route('settings.index') }}"
                 @click="sidebarOpen = false"

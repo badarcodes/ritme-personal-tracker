@@ -16,9 +16,12 @@ use Illuminate\Notifications\Notifiable;
     'email',
     'password',
     'bio',
+    'avatar_path',
     'timezone',
+    'theme_preference',
     'email_notifications',
     'weekly_summary',
+    'in_app_reminders',
 ])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
@@ -38,6 +41,7 @@ class User extends Authenticatable
             'password' => 'hashed',
             'email_notifications' => 'boolean',
             'weekly_summary' => 'boolean',
+            'in_app_reminders' => 'boolean',
         ];
     }
 
@@ -84,5 +88,25 @@ class User extends Authenticatable
     public function monthlyReviews(): HasMany
     {
         return $this->hasMany(MonthlyReview::class);
+    }
+
+    public function ritmeNotifications(): HasMany
+    {
+        return $this->hasMany(RitmeNotification::class);
+    }
+
+    public function rewards(): HasMany
+    {
+        return $this->hasMany(Reward::class);
+    }
+
+    public function pointTransactions(): HasMany
+    {
+        return $this->hasMany(PointTransaction::class);
+    }
+
+    public function pointsBalance(): int
+    {
+        return max(0, (int) $this->pointTransactions()->sum('points'));
     }
 }

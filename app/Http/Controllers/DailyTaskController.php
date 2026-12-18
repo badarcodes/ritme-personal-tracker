@@ -6,6 +6,7 @@ use App\Http\Requests\Tasks\StoreDailyTaskRequest;
 use App\Http\Requests\Tasks\UpdateDailyTaskRequest;
 use App\Http\Requests\Tasks\UpdateDailyTaskStatusRequest;
 use App\Models\DailyTask;
+use App\Services\RewardPointService;
 use App\Services\TaskGoalSyncService;
 use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
@@ -16,6 +17,7 @@ class DailyTaskController extends Controller
 {
     public function __construct(
         private readonly TaskGoalSyncService $syncService,
+        private readonly RewardPointService $rewardPointService,
     ) {}
 
     public function index(Request $request): View
@@ -222,6 +224,10 @@ class DailyTaskController extends Controller
             isCompleted: $isCompleted,
         );
 
+        if ($isCompleted) {
+            $this->rewardPointService->awardForTask($task);
+        }
+
         return redirect()
             ->route('tasks.index', ['view' => $task->activity_date->isToday() ? 'today' : 'all'])
             ->with('success', 'Aktivitas harian berhasil ditambahkan.');
@@ -277,6 +283,10 @@ class DailyTaskController extends Controller
             isCompleted: $isCompleted,
         );
 
+        if ($isCompleted) {
+            $this->rewardPointService->awardForTask($task);
+        }
+
         return redirect()
             ->route('tasks.index')
             ->with('success', 'Aktivitas harian berhasil diperbarui.');
@@ -302,6 +312,10 @@ class DailyTaskController extends Controller
             newMilestoneId: $task->goal_milestone_id,
             isCompleted: $nextCompleted,
         );
+
+        if ($nextCompleted) {
+            $this->rewardPointService->awardForTask($task);
+        }
 
         return back()->with(
             'success',
@@ -330,6 +344,10 @@ class DailyTaskController extends Controller
             newMilestoneId: $task->goal_milestone_id,
             isCompleted: $isCompleted,
         );
+
+        if ($isCompleted) {
+            $this->rewardPointService->awardForTask($task);
+        }
 
         return back()->with('success', 'Status aktivitas berhasil diperbarui.');
     }

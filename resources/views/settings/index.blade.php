@@ -1,24 +1,59 @@
-<x-layouts.app title="Settings" subtitle="Kelola profil pengguna, preferensi dasar, dan keamanan akun">
+<x-layouts.app title="Settings" subtitle="Kelola profil pengguna, foto profil, preferensi tema, notifikasi, zona waktu, dan keamanan akun">
     <div class="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        {{-- Left Column: Profile & Basic Settings --}}
+        {{-- Left Column: Profile, Avatar, Theme & Notifications --}}
         <div class="space-y-6 lg:col-span-2">
             <section class="rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs">
                 <div class="border-b border-slate-100 pb-4">
                     <h2 class="text-base font-semibold text-slate-900">Profil Pengguna & Pengaturan Dasar</h2>
                     <p class="mt-0.5 text-xs text-slate-500">
-                        Perbarui identitas akun, bio singkat, zona waktu, serta preferensi notifikasi Anda.
+                        Perbarui identitas akun, foto profil, tema tampilan, zona waktu, serta preferensi notifikasi Anda.
                     </p>
                 </div>
 
-                <form method="POST" action="{{ route('settings.profile.update') }}" class="mt-6 space-y-5">
+                <form method="POST" action="{{ route('settings.profile.update') }}" enctype="multipart/form-data" class="mt-6 space-y-5">
                     @csrf
                     @method('PUT')
 
+                    {{-- Avatar Upload --}}
+                    <div class="flex flex-col items-start gap-4 rounded-xl border border-slate-200/80 bg-slate-50/60 p-4 sm:flex-row sm:items-center">
+                        @if ($user->avatar_path)
+                            <img
+                                src="{{ route('settings.avatar') }}"
+                                alt="Foto profil {{ $user->name }}"
+                                class="h-16 w-16 shrink-0 rounded-2xl object-cover ring-2 ring-white shadow-xs"
+                            >
+                        @else
+                            <div class="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-slate-900 text-lg font-bold text-white">
+                                {{ $user->initials() }}
+                            </div>
+                        @endif
+
+                        <div class="min-w-0 flex-1">
+                            <label for="avatar" class="block text-sm font-medium text-slate-800">Foto Profil</label>
+                            <input
+                                id="avatar"
+                                name="avatar"
+                                type="file"
+                                accept="image/jpeg,image/png,image/webp"
+                                class="mt-1.5 block w-full text-xs text-slate-600 file:mr-3 file:rounded-lg file:border-0 file:bg-slate-900 file:px-3 file:py-1.5 file:text-xs file:font-semibold file:text-white hover:file:bg-slate-800"
+                            >
+                            <p class="mt-1 text-[11px] text-slate-500">Format JPG, PNG, atau WEBP. Maksimal 2 MB.</p>
+                            @error('avatar')
+                                <p class="mt-1 text-xs font-medium text-rose-600">{{ $message }}</p>
+                            @enderror
+
+                            @if ($user->avatar_path)
+                                <label class="mt-2 inline-flex cursor-pointer items-center gap-2 text-xs font-medium text-rose-600">
+                                    <input type="checkbox" name="remove_avatar" value="1" class="h-3.5 w-3.5 rounded border-slate-300 text-rose-600">
+                                    <span>Hapus foto profil saat ini</span>
+                                </label>
+                            @endif
+                        </div>
+                    </div>
+
                     <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
                         <div>
-                            <label for="name" class="mb-1.5 block text-sm font-medium text-slate-700">
-                                Nama Lengkap
-                            </label>
+                            <label for="name" class="mb-1.5 block text-sm font-medium text-slate-700">Nama Lengkap</label>
                             <input
                                 id="name"
                                 name="name"
@@ -33,9 +68,7 @@
                         </div>
 
                         <div>
-                            <label for="email" class="mb-1.5 block text-sm font-medium text-slate-700">
-                                Alamat Email
-                            </label>
+                            <label for="email" class="mb-1.5 block text-sm font-medium text-slate-700">Alamat Email</label>
                             <input
                                 id="email"
                                 name="email"
@@ -51,9 +84,7 @@
                     </div>
 
                     <div>
-                        <label for="bio" class="mb-1.5 block text-sm font-medium text-slate-700">
-                            Bio Singkat
-                        </label>
+                        <label for="bio" class="mb-1.5 block text-sm font-medium text-slate-700">Bio Singkat</label>
                         <textarea
                             id="bio"
                             name="bio"
@@ -66,28 +97,54 @@
                         @enderror
                     </div>
 
-                    <div>
-                        <label for="timezone" class="mb-1.5 block text-sm font-medium text-slate-700">
-                            Zona Waktu
-                        </label>
-                        <select
-                            id="timezone"
-                            name="timezone"
-                            class="block w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none @error('timezone') border-rose-300 @enderror"
-                        >
-                            @foreach ($timezones as $tzValue => $tzLabel)
-                                <option value="{{ $tzValue }}" @selected(old('timezone', $user->timezone) === $tzValue)>
-                                    {{ $tzLabel }}
-                                </option>
-                            @endforeach
-                        </select>
-                        @error('timezone')
-                            <p class="mt-1.5 text-xs font-medium text-rose-600">{{ $message }}</p>
-                        @enderror
+                    <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                        <div>
+                            <label for="timezone" class="mb-1.5 block text-sm font-medium text-slate-700">Zona Waktu</label>
+                            <select
+                                id="timezone"
+                                name="timezone"
+                                class="block w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none"
+                            >
+                                @foreach ($timezones as $tzValue => $tzLabel)
+                                    <option value="{{ $tzValue }}" @selected(old('timezone', $user->timezone) === $tzValue)>
+                                        {{ $tzLabel }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="theme_preference" class="mb-1.5 block text-sm font-medium text-slate-700">Preferensi Tema</label>
+                            <select
+                                id="theme_preference"
+                                name="theme_preference"
+                                class="block w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-900 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 focus:outline-none"
+                            >
+                                @foreach ($themes as $themeKey => $themeLabel)
+                                    <option value="{{ $themeKey }}" @selected(old('theme_preference', $user->theme_preference ?? 'light') === $themeKey)>
+                                        {{ $themeLabel }}
+                                    </option>
+                                @endforeach
+                            </select>
+                        </div>
                     </div>
 
                     <div class="space-y-3 rounded-xl border border-slate-200/80 bg-slate-50/70 p-4">
-                        <p class="text-xs font-semibold tracking-wide text-slate-600 uppercase">Preferensi Dasar</p>
+                        <p class="text-xs font-semibold tracking-wide text-slate-600 uppercase">Pengaturan Notifikasi & Pengingat</p>
+
+                        <label class="flex cursor-pointer items-start gap-3">
+                            <input
+                                type="checkbox"
+                                name="in_app_reminders"
+                                value="1"
+                                @checked(old('in_app_reminders', $user->in_app_reminders ?? true))
+                                class="mt-0.5 h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+                            >
+                            <span>
+                                <span class="block text-sm font-medium text-slate-800">Pengingat Dalam Aplikasi</span>
+                                <span class="block text-xs text-slate-500">Aktifkan pengingat terjadwal untuk deadline target, aktivitas, habit, dan evaluasi bulanan.</span>
+                            </span>
+                        </label>
 
                         <label class="flex cursor-pointer items-start gap-3">
                             <input
@@ -146,9 +203,7 @@
                     @method('PUT')
 
                     <div>
-                        <label for="current_password" class="mb-1.5 block text-sm font-medium text-slate-700">
-                            Kata Sandi Saat Ini
-                        </label>
+                        <label for="current_password" class="mb-1.5 block text-sm font-medium text-slate-700">Kata Sandi Saat Ini</label>
                         <input
                             id="current_password"
                             name="current_password"
@@ -163,9 +218,7 @@
                     </div>
 
                     <div>
-                        <label for="new_password" class="mb-1.5 block text-sm font-medium text-slate-700">
-                            Kata Sandi Baru
-                        </label>
+                        <label for="new_password" class="mb-1.5 block text-sm font-medium text-slate-700">Kata Sandi Baru</label>
                         <input
                             id="new_password"
                             name="password"
@@ -181,9 +234,7 @@
                     </div>
 
                     <div>
-                        <label for="new_password_confirmation" class="mb-1.5 block text-sm font-medium text-slate-700">
-                            Konfirmasi Kata Sandi Baru
-                        </label>
+                        <label for="new_password_confirmation" class="mb-1.5 block text-sm font-medium text-slate-700">Konfirmasi Kata Sandi Baru</label>
                         <input
                             id="new_password_confirmation"
                             name="password_confirmation"
