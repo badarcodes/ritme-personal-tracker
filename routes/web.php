@@ -3,6 +3,9 @@
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\GoalCategoryController;
+use App\Http\Controllers\GoalController;
+use App\Http\Controllers\GoalMilestoneController;
 use App\Http\Controllers\PlaceholderController;
 use App\Http\Controllers\SettingsController;
 use Illuminate\Support\Facades\Auth;
@@ -31,8 +34,31 @@ Route::middleware('ritme.auth')->group(function (): void {
     Route::put('/settings/profile', [SettingsController::class, 'updateProfile'])->name('settings.profile.update');
     Route::put('/settings/password', [SettingsController::class, 'updatePassword'])->name('settings.password.update');
 
+    // My Goals: Categories CRUD
+    Route::prefix('goals/categories')->name('goals.categories.')->group(function (): void {
+        Route::get('/', [GoalCategoryController::class, 'index'])->name('index');
+        Route::post('/', [GoalCategoryController::class, 'store'])->name('store');
+        Route::put('/{category}', [GoalCategoryController::class, 'update'])->name('update');
+        Route::delete('/{category}', [GoalCategoryController::class, 'destroy'])->name('destroy');
+    });
+
+    // My Goals: Goals CRUD & Progress
+    Route::get('/goals', [GoalController::class, 'index'])->name('goals.index');
+    Route::get('/goals/create', [GoalController::class, 'create'])->name('goals.create');
+    Route::post('/goals', [GoalController::class, 'store'])->name('goals.store');
+    Route::get('/goals/{goal}', [GoalController::class, 'show'])->name('goals.show');
+    Route::get('/goals/{goal}/edit', [GoalController::class, 'edit'])->name('goals.edit');
+    Route::put('/goals/{goal}', [GoalController::class, 'update'])->name('goals.update');
+    Route::patch('/goals/{goal}/progress', [GoalController::class, 'updateProgress'])->name('goals.progress.update');
+    Route::delete('/goals/{goal}', [GoalController::class, 'destroy'])->name('goals.destroy');
+
+    // My Goals: Milestones CRUD & Toggle
+    Route::post('/goals/{goal}/milestones', [GoalMilestoneController::class, 'store'])->name('goals.milestones.store');
+    Route::put('/goals/{goal}/milestones/{milestone}', [GoalMilestoneController::class, 'update'])->name('goals.milestones.update');
+    Route::patch('/goals/{goal}/milestones/{milestone}/toggle', [GoalMilestoneController::class, 'toggle'])->name('goals.milestones.toggle');
+    Route::delete('/goals/{goal}/milestones/{milestone}', [GoalMilestoneController::class, 'destroy'])->name('goals.milestones.destroy');
+
     // Placeholder navigation routes for upcoming RITME modules
-    Route::get('/goals', [PlaceholderController::class, 'show'])->defaults('module', 'goals')->name('goals.index');
     Route::get('/tasks', [PlaceholderController::class, 'show'])->defaults('module', 'tasks')->name('tasks.index');
     Route::get('/habits', [PlaceholderController::class, 'show'])->defaults('module', 'habits')->name('habits.index');
     Route::get('/journal', [PlaceholderController::class, 'show'])->defaults('module', 'journal')->name('journal.index');

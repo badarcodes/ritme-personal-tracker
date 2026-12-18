@@ -11,8 +11,9 @@
         [
             'label' => 'My Goals',
             'route' => 'goals.index',
+            'match' => 'goals.',
             'icon' => 'target',
-            'placeholder' => true,
+            'placeholder' => false,
         ],
         [
             'label' => 'Daily Tasks',
@@ -91,7 +92,9 @@
 
         @foreach ($primaryMenus as $item)
             @php
-                $isActive = $currentRoute === $item['route'];
+                $isActive = isset($item['match'])
+                    ? str_starts_with((string) $currentRoute, $item['match'])
+                    : $currentRoute === $item['route'];
             @endphp
             <a
                 href="{{ route($item['route']) }}"

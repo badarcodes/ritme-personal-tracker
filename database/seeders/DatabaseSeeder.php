@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\GoalCategory;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -15,7 +16,7 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        User::query()->firstOrCreate(
+        $admin = User::query()->firstOrCreate(
             ['email' => 'admin@ritme.app'],
             [
                 'name' => 'Admin RITME',
@@ -27,5 +28,7 @@ class DatabaseSeeder extends Seeder
                 'email_verified_at' => now(),
             ],
         );
+
+        GoalCategory::ensureDefaultsForUser($admin);
     }
 }
