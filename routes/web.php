@@ -7,6 +7,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\GoalCategoryController;
 use App\Http\Controllers\GoalController;
 use App\Http\Controllers\GoalMilestoneController;
+use App\Http\Controllers\HabitController;
 use App\Http\Controllers\PlaceholderController;
 use App\Http\Controllers\SettingsController;
 use Illuminate\Support\Facades\Auth;
@@ -70,8 +71,18 @@ Route::middleware('ritme.auth')->group(function (): void {
     Route::patch('/tasks/{task}/status', [DailyTaskController::class, 'updateStatus'])->name('tasks.status.update');
     Route::delete('/tasks/{task}', [DailyTaskController::class, 'destroy'])->name('tasks.destroy');
 
+    // Habit Tracker: CRUD, Daily Checklist, Logs & Statistics
+    Route::get('/habits', [HabitController::class, 'index'])->name('habits.index');
+    Route::get('/habits/create', [HabitController::class, 'create'])->name('habits.create');
+    Route::post('/habits', [HabitController::class, 'store'])->name('habits.store');
+    Route::get('/habits/{habit}', [HabitController::class, 'show'])->name('habits.show');
+    Route::get('/habits/{habit}/edit', [HabitController::class, 'edit'])->name('habits.edit');
+    Route::put('/habits/{habit}', [HabitController::class, 'update'])->name('habits.update');
+    Route::patch('/habits/{habit}/toggle-today', [HabitController::class, 'toggleToday'])->name('habits.toggle-today');
+    Route::post('/habits/{habit}/log', [HabitController::class, 'log'])->name('habits.log');
+    Route::delete('/habits/{habit}', [HabitController::class, 'destroy'])->name('habits.destroy');
+
     // Placeholder navigation routes for upcoming RITME modules
-    Route::get('/habits', [PlaceholderController::class, 'show'])->defaults('module', 'habits')->name('habits.index');
     Route::get('/journal', [PlaceholderController::class, 'show'])->defaults('module', 'journal')->name('journal.index');
     Route::get('/analytics', [PlaceholderController::class, 'show'])->defaults('module', 'analytics')->name('analytics.index');
 });

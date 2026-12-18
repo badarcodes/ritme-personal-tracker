@@ -25,8 +25,9 @@
         [
             'label' => 'Habit Tracker',
             'route' => 'habits.index',
+            'match' => 'habits.',
             'icon' => 'flame',
-            'placeholder' => true,
+            'placeholder' => false,
         ],
         [
             'label' => 'Daily Journal',

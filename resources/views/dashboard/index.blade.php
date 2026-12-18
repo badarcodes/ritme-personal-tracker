@@ -214,6 +214,68 @@
         </div>
     </section>
 
+    {{-- Habit Tracker Summary Section --}}
+    <section class="mt-6 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
+            <div>
+                <h3 class="text-base font-bold text-slate-900">Ringkasan Habit Tracker</h3>
+                <p class="mt-0.5 text-xs text-slate-500">Konsistensi kebiasaan aktif dan pencapaian streak Anda hari ini.</p>
+            </div>
+            <a
+                href="{{ route('habits.index') }}"
+                class="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:text-blue-700"
+            >
+                <span>Buka Habit Tracker</span>
+                <i data-lucide="arrow-right" class="h-3.5 w-3.5"></i>
+            </a>
+        </div>
+
+        <div class="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <div class="rounded-xl border border-slate-200/80 bg-slate-50/60 p-4">
+                <p class="text-[11px] font-semibold tracking-wide text-slate-500 uppercase">Total Habit Aktif</p>
+                <p class="mt-2 text-2xl font-bold text-slate-900">{{ $habitStats['active_count'] }}</p>
+                <p class="mt-1 text-xs text-slate-500">Kebiasaan rutin aktif</p>
+            </div>
+
+            <div class="rounded-xl border border-slate-200/80 bg-slate-50/60 p-4">
+                <p class="text-[11px] font-semibold tracking-wide text-slate-500 uppercase">Habit Selesai Hari Ini</p>
+                <p class="mt-2 text-2xl font-bold text-emerald-600">
+                    {{ $habitStats['completed_today'] }}
+                    <span class="text-sm font-medium text-slate-400">/ {{ $habitStats['scheduled_today'] }}</span>
+                </p>
+                <p class="mt-1 text-xs text-slate-500">Dari jadwal hari ini</p>
+            </div>
+
+            <div class="rounded-xl border border-slate-200/80 bg-slate-50/60 p-4">
+                <p class="text-[11px] font-semibold tracking-wide text-slate-500 uppercase">Keberhasilan Habit Hari Ini</p>
+                <p class="mt-2 text-2xl font-bold text-blue-600">{{ $habitStats['today_rate'] }}%</p>
+                <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-200/80">
+                    <div class="h-full rounded-full bg-blue-600" style="width: {{ min(100, max(0, $habitStats['today_rate'])) }}%"></div>
+                </div>
+            </div>
+
+            <div class="rounded-xl border border-slate-200/80 bg-slate-50/60 p-4">
+                <p class="text-[11px] font-semibold tracking-wide text-slate-500 uppercase">Habit Streak Tertinggi</p>
+                @if ($habitStats['top_streak'])
+                    @php
+                        $bestHabit = $habitStats['top_streak']['habit'];
+                        $bestHabitStats = $habitStats['top_streak']['stats'];
+                    @endphp
+                    <p class="mt-2 text-2xl font-bold text-amber-600">
+                        {{ $bestHabitStats['current_streak'] }}
+                        <span class="text-sm font-medium text-slate-500">{{ $bestHabitStats['streak_unit'] }}</span>
+                    </p>
+                    <a href="{{ route('habits.show', $bestHabit) }}" class="mt-1 block truncate text-xs font-semibold text-slate-700 hover:text-blue-600">
+                        {{ $bestHabit->name }}
+                    </a>
+                @else
+                    <p class="mt-2 text-2xl font-bold text-slate-400">—</p>
+                    <p class="mt-1 text-xs text-slate-500">Belum ada habit aktif</p>
+                @endif
+            </div>
+        </div>
+    </section>
+
     {{-- Reusable Modal: RITME Pillars Overview --}}
     <x-modal name="ritme-overview" title="Pilar Produktivitas RITME" maxWidth="md">
         <div class="space-y-3 text-sm text-slate-600">
